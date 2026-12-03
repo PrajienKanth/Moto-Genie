@@ -1,0 +1,49 @@
+/* Simple dropdown for company / model fields. Replaces the native <datalist> popup. */
+.mg-cb {
+    position: fixed;
+    z-index: 10000;
+    display: none;
+    box-sizing: border-box;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    padding: 4px;
+    background: #101a26;
+    color: #e8ecf3;
+    border: 1px solid rgba(88, 171, 212, 0.35);
+    border-radius: 10px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+    font-family: "Lexend", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 14px;
+    line-height: 1.35;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(88, 171, 212, 0.4) transparent;
+}
+
+.mg-cb.open { display: block; }
+
+.mg-cb-item {
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    overflow-wrap: anywhere;
+}
+
+.mg-cb-item.active { background: rgba(88, 171, 212, 0.2); }
+.mg-cb-item.current { color: #8fd3f4; font-weight: 600; }
+.mg-cb-item mark { background: none; color: #8fd3f4; font-weight: 600; }
+
+.mg-cb-note {
+    padding: 10px 12px;
+    font-size: 13px;
+    color: rgba(232, 236, 243, 0.6);
+}
+
+@media (max-width: 600px) {
+    .mg-cb { font-size: 15px; }
+    .mg-cb-item { padding: 10px 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mg-cb { transition: none; }
+}

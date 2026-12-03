@@ -1,0 +1,51 @@
+{# Moto Genie floating chat assistant. Included once per page, before </body>. #}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/chatbot.css') }}">
+
+<button type="button" id="chat-toggle-button" class="mg-chat-toggle"
+        aria-label="Open Moto Genie assistant" aria-controls="mg-chat-panel" aria-expanded="false">
+    <span class="mg-orbit" aria-hidden="true"></span>
+    <span class="mg-pulse" aria-hidden="true"></span>
+    <img class="mg-logo" src="{{ url_for('static', filename='images/logo-chat.png') }}" alt="" width="44" height="44" decoding="async">
+    <svg class="mg-icon-close" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+        <path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/>
+    </svg>
+    <span class="mg-badge" aria-hidden="true"></span>
+    <span class="mg-tip" aria-hidden="true">Ask the Genie<small>Cars &amp; bikes, instantly</small></span>
+</button>
+
+<section id="mg-chat-panel" class="mg-chat" data-csrf="{{ csrf_token() }}" role="dialog" aria-label="Moto Genie assistant" aria-hidden="true" hidden>
+    <header class="mg-chat-header">
+        <img src="{{ url_for('static', filename='images/logo-chat.png') }}" alt="" width="38" height="38" class="mg-chat-logo">
+        <div class="mg-chat-title">
+            <strong>Moto Genie</strong>
+            <span><i class="mg-online"></i>Cars &amp; bikes assistant</span>
+        </div>
+        <button type="button" class="mg-chat-iconbtn" id="mg-chat-reset" title="Start a new chat" aria-label="Start a new chat">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5"/></svg>
+        </button>
+        <button type="button" class="mg-chat-iconbtn" id="mg-chat-close" title="Close" aria-label="Close chat">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+    </header>
+
+    <div class="mg-chat-messages" id="mg-chat-messages" role="log" aria-live="polite" aria-relevant="additions"></div>
+
+    <div class="mg-chat-suggestions" id="mg-chat-suggestions">
+        <button type="button">Tell me about the Yamaha FZ</button>
+        <button type="button">Tell me about the BMW 3 Series</button>
+        <button type="button">Compare Yamaha FZ and Royal Enfield Classic 350</button>
+        <button type="button">Mileage of Royal Enfield Classic 350</button>
+    </div>
+
+    <form class="mg-chat-form" id="mg-chat-form" autocomplete="off">
+        <label for="mg-chat-input" class="mg-sr-only">Message Moto Genie</label>
+        <textarea id="mg-chat-input" rows="1" maxlength="2000" placeholder="Ask about a car or bike…"></textarea>
+        <button type="submit" id="mg-chat-send" class="mg-chat-send" aria-label="Send message">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M3 20.5v-6.8l9-1.7-9-1.7V3.5L22 12z"/></svg>
+        </button>
+    </form>
+    <p class="mg-chat-foot">Answers come from Moto Genie's dataset. Check important details with the seller.</p>
+</section>
+
+<script src="{{ url_for('static', filename='js/ai-response.js') }}" defer></script>
+<script src="{{ url_for('static', filename='js/chatbot.js') }}" defer></script>

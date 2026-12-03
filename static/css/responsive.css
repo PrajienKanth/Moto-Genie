@@ -1,0 +1,15 @@
+/*
+ * Large screens: scale the whole interface up so 2K / 4K displays are not left with tiny text.
+ * `zoom` also scales viewport units, so every vh in the stylesheets goes through --vh / --dvh,
+ * which are divided by the zoom factor here to keep "100vh" equal to the real screen height.
+ */
+:root { --vh: 1vh; --dvh: 1dvh; --svh: 1svh; --lvh: 1lvh; }
+
+@media (min-width: 1920px) { html { zoom: 1.15; } :root { --vh: calc(1vh / 1.15); --dvh: calc(1dvh / 1.15); --svh: calc(1svh / 1.15); --lvh: calc(1lvh / 1.15); } }
+@media (min-width: 2400px) { html { zoom: 1.4; }  :root { --vh: calc(1vh / 1.4);  --dvh: calc(1dvh / 1.4);  --svh: calc(1svh / 1.4);  --lvh: calc(1lvh / 1.4); } }
+@media (min-width: 3000px) { html { zoom: 1.75; } :root { --vh: calc(1vh / 1.75); --dvh: calc(1dvh / 1.75); --svh: calc(1svh / 1.75); --lvh: calc(1lvh / 1.75); } }
+@media (min-width: 3600px) { html { zoom: 2; }    :root { --vh: calc(1vh / 2);    --dvh: calc(1dvh / 2);    --svh: calc(1svh / 2);    --lvh: calc(1lvh / 2); } }
+
+/* Media never wider than its box. (Sideways overflow is already clipped in style.css; do not set
+   overflow on html AND body, that creates a second scrollbar.) */
+img, video, canvas, svg { max-width: 100%; }
