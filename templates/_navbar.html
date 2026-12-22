@@ -1,0 +1,206 @@
+{# Shared navbar. Set 'active' (home, cars, bikes, fuel) before including. #}
+<nav class="navbar navbar-main" id="navbar">
+
+    <div class="navbar-inner">
+
+        <a class="brand" href="/" aria-label="Moto Genie Home">
+
+            <img
+                class="brand-logo"
+                src="{{ url_for('static', filename='images/logo.png') }}"
+                alt="Moto Genie Logo">
+
+            <span class="brand-name">
+                Moto <span>Genie</span>
+            </span>
+
+        </a>
+
+        <button
+            class="hamburger"
+            id="hamburger"
+            type="button"
+            aria-label="Open navigation menu"
+            aria-controls="nav-links"
+            aria-expanded="false">
+
+            <span></span>
+            <span></span>
+            <span></span>
+
+        </button>
+
+        <div class="nav" id="nav-links">
+
+            <ul>
+
+                <li>
+                    <a class="nav-link{{ ' active' if active == 'home' }}" href="/"{{ ' aria-current="page"' if active == 'home' }}>
+                        <i class="fas fa-house"></i>
+                        <span>Home</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a class="nav-link" href="/#about">
+                        <i class="fas fa-circle-info"></i>
+                        <span>About</span>
+                    </a>
+                </li>
+
+                <li class="nav-dropdown">
+
+                    <button
+                        class="nav-link nav-dropdown-toggle{{ ' active' if active == 'cars' }}"
+                        type="button"
+                        aria-expanded="false"
+                        aria-haspopup="true">
+
+                        <i class="fas fa-car"></i>
+                        <span>Cars</span>
+
+                    </button>
+
+                    <div class="nav-dropdown-menu" role="menu">
+
+                        <a
+                            class="nav-dropdown-item"
+                            href="/car"
+                            role="menuitem">
+
+                            <span class="nav-dropdown-icon">
+                                <i class="fas fa-car-side"></i>
+                            </span>
+
+                            <span>
+                                <strong>Car Explorer</strong>
+                                <small>Browse available cars</small>
+                            </span>
+
+                        </a>
+
+                        <a
+                            class="nav-dropdown-item"
+                            href="/car_specification"
+                            role="menuitem">
+
+                            <span class="nav-dropdown-icon">
+                                <i class="fas fa-list-check"></i>
+                            </span>
+
+                            <span>
+                                <strong>Car Specifications</strong>
+                                <small>View detailed specifications</small>
+                            </span>
+
+                        </a>
+
+                        <a
+                            class="nav-dropdown-item"
+                            href="/car_comparison"
+                            role="menuitem">
+
+                            <span class="nav-dropdown-icon">
+                                <i class="fas fa-scale-balanced"></i>
+                            </span>
+
+                            <span>
+                                <strong>Car Comparison</strong>
+                                <small>Compare car models</small>
+                            </span>
+
+                        </a>
+
+                    </div>
+
+                </li>
+
+                <li class="nav-dropdown">
+
+                    <button
+                        class="nav-link nav-dropdown-toggle{{ ' active' if active == 'bikes' }}"
+                        type="button"
+                        aria-expanded="false"
+                        aria-haspopup="true">
+
+                        <i class="fas fa-motorcycle"></i>
+                        <span>Bikes</span>
+
+                    </button>
+
+                    <div class="nav-dropdown-menu" role="menu">
+
+                        <a
+                            class="nav-dropdown-item"
+                            href="/bike"
+                            role="menuitem">
+
+                            <span class="nav-dropdown-icon">
+                                <i class="fas fa-motorcycle"></i>
+                            </span>
+
+                            <span>
+                                <strong>Bike Explorer</strong>
+                                <small>Browse available bikes</small>
+                            </span>
+
+                        </a>
+
+                        <a
+                            class="nav-dropdown-item"
+                            href="/bike_specification"
+                            role="menuitem">
+
+                            <span class="nav-dropdown-icon">
+                                <i class="fas fa-list-check"></i>
+                            </span>
+
+                            <span>
+                                <strong>Bike Specifications</strong>
+                                <small>View detailed specifications</small>
+                            </span>
+
+                        </a>
+
+                        <a
+                            class="nav-dropdown-item"
+                            href="/bike_comparison"
+                            role="menuitem">
+
+                            <span class="nav-dropdown-icon">
+                                <i class="fas fa-scale-balanced"></i>
+                            </span>
+
+                            <span>
+                                <strong>Bike Comparison</strong>
+                                <small>Compare bike models</small>
+                            </span>
+
+                        </a>
+
+                    </div>
+
+                </li>
+
+                <li>
+                    <a class="nav-link" href="/#services">
+                        <i class="fas fa-gears"></i>
+                        <span>Services</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a class="nav-link{{ ' active' if active == 'fuel' }}" href="/fuel_cost"{{ ' aria-current="page"' if active == 'fuel' }}>
+                        <i class="fas fa-gas-pump"></i>
+                        <span>Fuel Cost</span>
+                    </a>
+                </li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</nav>
+<script src="{{ url_for('static', filename='js/navbar.js') }}"></script>

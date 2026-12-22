@@ -1,0 +1,123 @@
+/* Bigger, clearer vehicle details, the question card, and the comparison details table. */
+
+/* Specification pages: detail tiles */
+body .car-details-grid,
+body .bike-details-grid {
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 14px;
+}
+
+body .detail-item {
+    padding: 18px 20px;
+}
+
+body .detail-item span {
+    gap: 8px;
+    margin-bottom: 10px;
+    color: rgba(255, 255, 255, .6);
+    font-size: 14px;
+    letter-spacing: .02em;
+}
+
+body .detail-item strong {
+    font-size: 19px;
+    line-height: 1.45;
+}
+
+/* Question card (above the AI response) */
+.ai-question-card {
+    margin: 0 0 18px;
+    padding: 18px 22px;
+    border: 1px solid rgba(88, 171, 212, .28);
+    border-left: 4px solid #58abd4;
+    border-radius: 16px;
+    background: linear-gradient(135deg, rgba(88, 171, 212, .12), rgba(255, 255, 255, .03));
+}
+
+.ai-question-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    color: #8bdcff;
+    font: 600 12px/1 "Lexend", sans-serif;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+}
+
+.ai-question-text {
+    margin: 0;
+    color: #fff;
+    font: 500 clamp(16px, 1.25vw, 19px) / 1.55 "Lexend", sans-serif;
+    overflow-wrap: anywhere;
+}
+
+/* Comparison: vehicle details table */
+.vehicle-details-card {
+    margin: 22px 0;
+    padding: clamp(18px, 2.4vw, 30px);
+    border: 1px solid rgba(255, 255, 255, .08);
+    border-radius: 22px;
+    background: rgba(255, 255, 255, .03);
+}
+
+.vd-head { margin-bottom: 18px; }
+
+.vd-head .card-label {
+    margin-bottom: 8px;
+    font-size: 12px;
+    letter-spacing: .16em;
+}
+
+.vd-head h2 {
+    margin: 0;
+    text-align: left;
+    color: #fff;
+    font: 600 clamp(22px, 2vw, 28px) / 1.25 "Lexend", sans-serif;
+}
+
+body .vd-table .spec-row,
+body .vd-table .spec-row > div {
+    font-size: 17px;
+}
+
+body .vd-table .spec-row { min-height: 56px; }
+
+.vd-table .spec-row > div {
+    padding: 14px 18px;
+    line-height: 1.45;
+}
+
+.vd-table .spec-row > div:first-child {
+    color: rgba(255, 255, 255, .62);
+    font-weight: 500;
+}
+
+.vd-table .spec-row > div:not(:first-child) {
+    color: #fff;
+    font-weight: 600;
+}
+
+.vd-table .spec-row:nth-child(even):not(.spec-heading) {
+    background: rgba(255, 255, 255, .025);
+}
+
+.vd-table .spec-heading {
+    background: rgba(88, 171, 212, .12);
+}
+
+.vd-table .spec-heading > div { color: #8bdcff; font-weight: 700; }
+
+@media (max-width: 640px) {
+    body .detail-item strong { font-size: 17px; }
+    body .vd-table .spec-row,
+    body .vd-table .spec-row > div { font-size: 14px; }
+    body .vd-table .spec-row { min-height: 0; }
+    .vd-table .spec-row > div { padding: 10px 10px; }
+}
+
+/* Landing position after submit: leave room for the fixed navbar. */
+#vehicleDetails,
+#comparisonResults {
+    scroll-margin-top: calc(110px);
+}
