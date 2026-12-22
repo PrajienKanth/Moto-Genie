@@ -35,7 +35,7 @@ To re-run the cleaning, open the notebook inside the `data/` folder and run all 
 
 ## Live Demo
 
-Deployed on Render: **https://your-app-name.onrender.com**
+Deployed on Render: **https://moto-genie-q48w.onrender.com**
 
 On the free plan the app sleeps after a period of inactivity, so the first request can take around a minute.
 
@@ -75,7 +75,7 @@ On the free plan the app sleeps after a period of inactivity, so the first reque
 You need Python 3.10 or newer and a [Gemini API key](https://aistudio.google.com/apikey).
 
 ```bash
-git clone https://github.com/<your-username>/Moto-Genie.git
+git clone https://github.com/PrajienKanth/Moto-Genie.git
 cd Moto-Genie
 
 python -m venv .venv
@@ -185,6 +185,7 @@ Add your screenshots to a `screenshots/` folder using the file names above.
 - Trim selector, so answers use one exact variant
 - Embedding-based retrieval for better matching of unusual questions
 - Car price data
+- Live petrol/diesel price API and distance API, so the fuel calculator fills the price and distance automatically
 - User accounts and saved comparisons
 - Shared rate limiting with Redis for multi-server deployment
 
